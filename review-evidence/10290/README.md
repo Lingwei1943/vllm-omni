@@ -15,3 +15,15 @@ run on the merged tree (`be22b709`, main @ `33e717a6`):
 
 Timestamps are wall-clock from the replay harness; RTF = latency / 0.25 s
 of fixture audio.
+
+## v2 (head b5ac741e): data-range intersection for continuity + trailing metadata
+
+`replay_records_v2.json` — 11 scenarios on the current tree, including the
+new trailing-metadata parity pair (a finalized WAV with a LIST/INFO chunk
+after the data chunk reports identical frames/duration/underrun/continuity
+to the same WAV without metadata) and the delayed-first-PCM case.
+
+`exported/` — the actual exported artifacts from the export-on runs:
+`streaming_header_split8_exported.wav` + its `manifest.jsonl` row
+(12000 frames), and `trailing_metadata_finalized.wav` + manifest row
+(12000 frames, identical metrics to the clean WAV).
