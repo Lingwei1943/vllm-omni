@@ -1,0 +1,1 @@
+[0;36m(APIServer pid=833140)[0;0m INFO 12-08 14:52:49 [serving_speech.py:3753] VoxCPM2 loudness normalized: gain 1.28
