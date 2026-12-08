@@ -1,0 +1,56 @@
+[W1118 14:40:54.214105505 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+INFO 11-18 14:41:00 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-18 14:41:00 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 11-18 14:41:00 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-18 14:41:00 [__init__.py:254] Platform plugin ascend is activated
+INFO 11-18 14:41:00 [platform.py:66] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 11-18 14:41:17 [patch.py:252] NVFP4 W4A4 weight_scale NaN-clamp: installed.
+INFO 11-18 14:41:17 [patch.py:489] inductor factorable-divisibility patch: skipped (upstream already proves it).
+INFO 11-18 14:41:17 [patch.py:568] [cumem-cuda] CuMemAllocator._python_free_callback patched: asleep guard extended to all platforms.
+INFO 11-18 14:41:23 [main.py:54] Delegating entrypoint handling to vllm-omni
+2026-11-18 14:41:23,992 - 3747616 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.28.0+empty: default 1
+INFO 11-18 14:41:24 [__init__.py:109] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 11-18 14:41:24 [__init__.py:109] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+TrackingNamespace(subparser='bench', bench_type='serve', dispatch_function=<function OmniBenchmarkServingSubcommand.cmd at 0xfffe9d1c7560>, omni=True, trust_remote_code=True, seed=0, num_prompts=28, dataset_name='custom', no_stream=False, dataset_path='/cache/script/tts_dataset.jsonl', no_oversample=False, skip_chat_template=True, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1024, random_output_len=128, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label=None, backend='openai-audio-speech', base_url='http://127.0.0.1:1288', host='127.0.0.1', port=8000, endpoint='/v1/audio/speech', header=None, max_concurrency=7, model='/mnt/share/weight/VoxCPM2', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=1.0, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=5, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir=None, result_filename='voxcpm2_omni_ascend_bench.json', ignore_eos=False, self_timed=None, percentile_metrics='audio_ttfp,audio_rtf,e2e1', metric_percentiles='99', goodput=None, request_id_prefix='bench-aafec9b3-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name='vox', lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body={'max_new_tokens': 200}, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, daily_omni_qa_json=None, daily_omni_video_dir=None, daily_omni_inline_local_video=False, daily_omni_input_mode='all', daily_omni_pack_mode='qwen', daily_omni_save_eval_items=False, omniinteract_subsets=['1q1a', '1q1a_math', '1qna'], omniinteract_timeout_s=900.0, omniinteract_media_timeout_s=600.0, omniinteract_max_video_duration_s=3600.0, omniinteract_ref_audio=None, omniinteract_require_response=False, omniinteract_output_dir=PosixPath('omniinteract-output'), seed_tts_locale='en', seed_tts_turns_per_session=1, seed_tts_root=None, seed_tts_file_ref_audio=False, seed_tts_inline_ref_audio=False, seed_tts_system_prompt=None, seed_tts_wer_eval=False, seed_tts_wer_save_items=False, print_stage=False, bot_task='think')
+INFO 11-18 14:41:25 [datasets.py:325] Oversampled requests to reach 28 total samples.
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Warming up with 5 requests...
+  0%|          | 0/5 [00:00<?, ?it/s] 20%|██        | 1/5 [00:02<00:11,  2.82s/it] 40%|████      | 2/5 [00:03<00:04,  1.34s/it]100%|██████████| 5/5 [00:03<00:00,  1.88it/s]100%|██████████| 5/5 [00:03<00:00,  1.33it/s]
+Warmup run completed.
+Starting main benchmark run...
+Traffic request rate: 1.0
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 7
+  0%|          | 0/28 [00:00<?, ?it/s]  4%|▎         | 1/28 [00:02<01:17,  2.87s/it]  7%|▋         | 2/28 [00:03<00:38,  1.46s/it] 11%|█         | 3/28 [00:03<00:26,  1.05s/it] 14%|█▍        | 4/28 [00:04<00:23,  1.03it/s] 18%|█▊        | 5/28 [00:05<00:19,  1.15it/s] 21%|██▏       | 6/28 [00:06<00:20,  1.06it/s] 25%|██▌       | 7/28 [00:06<00:15,  1.38it/s] 29%|██▊       | 8/28 [00:07<00:16,  1.21it/s] 32%|███▏      | 9/28 [00:10<00:26,  1.40s/it] 36%|███▌      | 10/28 [00:11<00:24,  1.37s/it] 39%|███▉      | 11/28 [00:12<00:20,  1.21s/it] 43%|████▎     | 12/28 [00:12<00:14,  1.09it/s] 46%|████▋     | 13/28 [00:13<00:10,  1.48it/s] 50%|█████     | 14/28 [00:16<00:21,  1.55s/it] 54%|█████▎    | 15/28 [00:16<00:14,  1.12s/it] 61%|██████    | 17/28 [00:17<00:08,  1.25it/s] 64%|██████▍   | 18/28 [00:18<00:07,  1.37it/s] 68%|██████▊   | 19/28 [00:18<00:05,  1.70it/s] 71%|███████▏  | 20/28 [00:20<00:08,  1.05s/it] 75%|███████▌  | 21/28 [00:23<00:11,  1.57s/it] 79%|███████▊  | 22/28 [00:24<00:08,  1.40s/it] 82%|████████▏ | 23/28 [00:25<00:06,  1.28s/it] 86%|████████▌ | 24/28 [00:25<00:03,  1.05it/s] 89%|████████▉ | 25/28 [00:26<00:02,  1.13it/s] 93%|█████████▎| 26/28 [00:27<00:01,  1.21it/s] 96%|█████████▋| 27/28 [00:27<00:00,  1.31it/s]100%|██████████| 28/28 [00:28<00:00,  1.13it/s]100%|██████████| 28/28 [00:28<00:00,  1.03s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     28        
+Failed requests:                         0         
+Maximum request concurrency:             7         
+Request rate configured (RPS):           1.00      
+Benchmark duration (s):                  28.79     
+Request throughput (req/s):              0.97      
+Peak concurrent requests:                5.00      
+================== Text Result ===================
+Total input tokens:                      293       
+Total generated tokens:                  0         
+Output token throughput (tok/s):         0.00      
+Peak output token throughput (tok/s):    4.00      
+Peak concurrent requests:                5.00      
+Total Token throughput (tok/s):          10.18     
+================== Audio Result ==================
+Total audio duration generated(s):       59.04     
+Total audio frames generated:            2833920   
+Audio throughput(audio duration/s):      2.05      
+Streaming continuity OK rate:            100.00%   
+---------------Time to First Packet---------------
+Mean AUDIO_TTFP (ms):                    1086.29   
+Median AUDIO_TTFP (ms):                  1068.91   
+P99 AUDIO_TTFP (ms):                     1758.34   
+-----------------Real Time Factor-----------------
+Mean AUDIO_RTF:                          0.90      
+Median AUDIO_RTF:                        0.92      
+P99 AUDIO_RTF:                           1.23      
+==================================================
