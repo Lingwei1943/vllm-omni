@@ -1,0 +1,124 @@
+{
+ "records": [
+  {
+   "scenario": "finalized split@None",
+   "export": false,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "rtf": 0.000253,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0
+  },
+  {
+   "scenario": "finalized split@8",
+   "export": false,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "rtf": 0.00012,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0
+  },
+  {
+   "scenario": "finalized split@None",
+   "export": true,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "rtf": 0.000135,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0,
+   "manifest_frames": 12000,
+   "exported_wav": true
+  },
+  {
+   "scenario": "finalized split@8",
+   "export": true,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "rtf": 0.00013,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0,
+   "manifest_frames": 12000,
+   "exported_wav": true
+  },
+  {
+   "scenario": "streaming-header split@8",
+   "export": false,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "rtf": 0.000131,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0
+  },
+  {
+   "scenario": "streaming-header split@8",
+   "export": true,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "rtf": 0.000139,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0,
+   "manifest_frames": 12000,
+   "exported_wav": true
+  },
+  {
+   "scenario": "trailing-metadata (clean)",
+   "export": true,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "rtf": 0.000131,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0,
+   "manifest_frames": 12000
+  },
+  {
+   "scenario": "trailing-metadata (metadata)",
+   "export": true,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "rtf": 0.000133,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0,
+   "manifest_frames": 12000,
+   "parity_with_clean": true
+  },
+  {
+   "scenario": "delayed-first-PCM (header then 0.3s gap)",
+   "export": false,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "rtf": 0.000121,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0
+  },
+  {
+   "scenario": "raw PCM 3 chunks",
+   "export": false,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "rtf": 0.000187,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0
+  },
+  {
+   "scenario": "truncated finalized (156B payload)",
+   "export": false,
+   "frames": 78,
+   "duration_s": 0.00162,
+   "rtf": 0.012677,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0,
+   "frames_expected": 78
+  }
+ ]
+}
