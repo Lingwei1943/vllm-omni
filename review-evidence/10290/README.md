@@ -27,3 +27,13 @@ to the same WAV without metadata) and the delayed-first-PCM case.
 `streaming_header_split8_exported.wav` + its `manifest.jsonl` row
 (12000 frames), and `trailing_metadata_finalized.wav` + manifest row
 (12000 frames, identical metrics to the clean WAV).
+
+## v3 (head 31d2593e): TTFP starts at the first playable byte
+
+`replay_records_v3.json` adds the TTFP dimension: for detected WAV
+streams TTFP is the first playable chunk's arrival (was: the RIFF
+header's). The delayed-PCM scenario now asserts the 0.3 s delay carries
+into TTFP (0.3007 s recorded); the no-delay control stays under 0.1 s.
+All no-delay scenarios keep TTFP ≈ 0 (correct: no transport delay in
+the mock), and the manifest `ttfp_ms` field inherits the corrected
+value through the save call.
