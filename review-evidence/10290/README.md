@@ -47,3 +47,10 @@ zero underrun; a no-delay control on the identical stream stays at 0 s.
 All prior scenarios (split headers, streaming header, trailing metadata
 parity, delayed-first-PCM, raw PCM, truncated stream) re-verified on the
 merged tree.
+
+## v5 (head a46aafe2): zero-complete-frame WAV streams are rejected
+
+`replay_records_v5.json` — 14 scenarios. New: header-only EOF and
+one-byte EOF (a single byte of a 16-bit frame) both fail with
+"no complete PCM frame" and 0 frames instead of succeeding at 0 frames
+with a header-derived TTFP. All playable scenarios unchanged.
