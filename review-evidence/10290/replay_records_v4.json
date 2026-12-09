@@ -1,0 +1,157 @@
+{
+ "records": [
+  {
+   "scenario": "finalized split@None",
+   "export": false,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "ttfp_s": 0.0,
+   "rtf": 0.000258,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0
+  },
+  {
+   "scenario": "finalized split@8",
+   "export": false,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "ttfp_s": 0.0,
+   "rtf": 0.000135,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0
+  },
+  {
+   "scenario": "finalized split@None",
+   "export": true,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "ttfp_s": 0.0,
+   "rtf": 0.000131,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0,
+   "manifest_frames": 12000
+  },
+  {
+   "scenario": "finalized split@8",
+   "export": true,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "ttfp_s": 0.0,
+   "rtf": 0.000128,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0,
+   "manifest_frames": 12000
+  },
+  {
+   "scenario": "streaming-header split@8",
+   "export": false,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "ttfp_s": 0.0,
+   "rtf": 0.000128,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0
+  },
+  {
+   "scenario": "streaming-header split@8",
+   "export": true,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "ttfp_s": 0.0,
+   "rtf": 0.000134,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0,
+   "manifest_frames": 12000
+  },
+  {
+   "scenario": "trailing-metadata (clean)",
+   "export": false,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "ttfp_s": 0.0,
+   "rtf": 0.000117,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0
+  },
+  {
+   "scenario": "trailing-metadata (metadata)",
+   "export": false,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "ttfp_s": 0.0,
+   "rtf": 0.000109,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0
+  },
+  {
+   "scenario": "trailing-metadata parity",
+   "passed": true
+  },
+  {
+   "scenario": "split-frame delayed (1 byte then rest @0.3s)",
+   "export": false,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "ttfp_s": 0.3005,
+   "rtf": 1.201968,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0,
+   "ttfp_expected_s": 0.3
+  },
+  {
+   "scenario": "split-frame no-delay (ttfp control)",
+   "export": false,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "ttfp_s": 0.0,
+   "rtf": 0.00015,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0
+  },
+  {
+   "scenario": "delayed-first-PCM (header then 0.3s gap)",
+   "export": false,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "ttfp_s": 0.3005,
+   "rtf": 1.202013,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0,
+   "ttfp_expected_s": 0.3
+  },
+  {
+   "scenario": "raw PCM 3 chunks",
+   "export": false,
+   "frames": 12000,
+   "duration_s": 0.25,
+   "ttfp_s": 0.0001,
+   "rtf": 0.000261,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0
+  },
+  {
+   "scenario": "truncated finalized (156B payload)",
+   "export": false,
+   "frames": 78,
+   "duration_s": 0.00162,
+   "ttfp_s": 0.0,
+   "rtf": 0.01272,
+   "underrun_s": 0.0,
+   "continuity_ok": true,
+   "underrun_events": 0,
+   "frames_expected": 78
+  }
+ ]
+}
