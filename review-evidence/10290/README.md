@@ -37,3 +37,13 @@ into TTFP (0.3007 s recorded); the no-delay control stays under 0.1 s.
 All no-delay scenarios keep TTFP ≈ 0 (correct: no transport delay in
 the mock), and the manifest `ttfp_ms` field inherits the corrected
 value through the save call.
+
+## v4 (head e4b3c1cc): first COMPLETE frame starts the clocks
+
+`replay_records_v4.json` — 12 scenarios including the split-frame case
+the review asked for: the frame's first byte arrives immediately, the
+completing chunk 0.3 s later. TTFP lands at 0.3005 s (was ~0 s pre-fix),
+zero underrun; a no-delay control on the identical stream stays at 0 s.
+All prior scenarios (split headers, streaming header, trailing metadata
+parity, delayed-first-PCM, raw PCM, truncated stream) re-verified on the
+merged tree.
