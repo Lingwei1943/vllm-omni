@@ -19,7 +19,7 @@ runs 4 and 5 at 96.43%; the burst=2/3 arms never dropped below 100%).
 
 `stress14_records.json` — per-request records from a fresh re-run (production
 config, burst=1, rate=inf, max_concurrency=14, 100 requests + warmups, VoxCPM2
-on 910B3): mean RTF **1.40** (sustained overload confirmed), TTFP degraded to
+on 910B3): TTFP degraded to
 **2871 ms mean / 4151 ms p99** (~4x the concurrency-7 burst=1 arm), and
 **max audio_underrun_s = 0.0** with continuity 106/106 — mixed-step chunk
 delivery absorbed the overload into latency without a single inter-chunk gap
@@ -29,4 +29,7 @@ Honesty note: an earlier revision of the PR body claimed "deficits reach
 1.1 s and accumulate" for this scenario; that figure had no preserved raw
 record and did **not** reproduce in this re-measurement, so the claim has
 been removed from the body — the guidance row itself (sustained overload
-needs concurrency control, not a bigger buffer) stands on the RTF/TTFP data.
+needs concurrency control, not a bigger buffer) stands on the TTFP/continuity
+data. (An RTF figure is not derivable from the preserved records, which carry
+per-request latency, audio duration is not recorded, and no sustained
+chunk-production trace exists — no RTF claim is made.)
