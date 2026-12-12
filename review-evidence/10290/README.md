@@ -54,3 +54,13 @@ merged tree.
 one-byte EOF (a single byte of a 16-bit frame) both fail with
 "no complete PCM frame" and 0 frames instead of succeeding at 0 frames
 with a header-derived TTFP. All playable scenarios unchanged.
+
+## v6 (head 6c9c308d): regenerated on the current head + probe marking
+
+`replay_records_v6.json` — all 14 scenarios regenerated on the current
+head (the earlier records predated the main merge, per the review):
+split-frame and delayed-PCM TTFP, zero-frame rejections, trailing-
+metadata parity, raw PCM, and the new probe-marking case (a probe
+render saved with a probe_ filename prefix and a "probe": true
+manifest row next to a measured row). The exported WAV/manifest pairs
+from the earlier round still decode to 12000 frames.
