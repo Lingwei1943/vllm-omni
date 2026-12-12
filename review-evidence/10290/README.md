@@ -64,3 +64,24 @@ metadata parity, raw PCM, and the new probe-marking case (a probe
 render saved with a probe_ filename prefix and a "probe": true
 manifest row next to a measured row). The exported WAV/manifest pairs
 from the earlier round still decode to 12000 frames.
+
+## v7 (head 9416c710): streaming RIFF accounting — export-off no longer buffers
+
+`replay_records_v7.json` — 14 scenarios regenerated on the head that replaces
+full-response buffering with an incremental RIFF walk
+(`_StreamingRiffAccountant`): chunk-header state machine over a byte queue,
+fmt parsing, data-chunk byte count honoring the 0xFFFFFFFF streaming
+placeholder, trailing-chunk skip. Metrics no longer depend on retaining the
+response; only the QA export buffers bytes.
+
+- export-off parity: clean + trailing-metadata WAVs with the env unset report
+  the same frames/duration/underrun/continuity as the export-on runs
+  (12000 / 0.25 s / 0.0 / ok / 0 events).
+- rejection paths with the env unset: header-only, one-byte, trailing partial
+  frame, unparseable header — all fail with the documented errors.
+- placeholder-header stream (real streaming server shape): 12000 frames;
+  a trailing LIST after a placeholder data chunk is unidentifiable by
+  construction and counts as data (12016), identical to the buffered walk.
+- exported/ adds v7 pairs: bench_0001 (finalized clean), bench_0002
+  (trailing metadata, manifest frame parity), bench_0100 (streaming
+  placeholder) + v7_manifest.jsonl.

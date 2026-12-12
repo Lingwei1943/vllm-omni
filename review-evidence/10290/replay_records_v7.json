@@ -1,0 +1,161 @@
+{
+  "head": "9416c710",
+  "generated": "2026-12-12",
+  "harness": "mocked transport, real patch module",
+  "scenarios": [
+    {
+      "scenario": "finalized_clean_export_on",
+      "success": true,
+      "frames": 12000,
+      "duration_s": 0.25,
+      "ttfp_s": 0.0001,
+      "underrun_s": 0.0,
+      "underrun_events": 0,
+      "continuity_ok": true,
+      "split": "64",
+      "manifest_file": "bench_0001.wav"
+    },
+    {
+      "scenario": "trailing_metadata_export_on",
+      "success": true,
+      "frames": 12000,
+      "duration_s": 0.25,
+      "ttfp_s": 0.0,
+      "underrun_s": 0.0,
+      "underrun_events": 0,
+      "continuity_ok": true,
+      "split": "64",
+      "manifest_file": "bench_0002.wav"
+    },
+    {
+      "scenario": "streaming_header_split8_export_off",
+      "success": true,
+      "frames": 12000,
+      "duration_s": 0.25,
+      "ttfp_s": 0.0,
+      "underrun_s": 0.0,
+      "underrun_events": 0,
+      "continuity_ok": true,
+      "split": "100/23960"
+    },
+    {
+      "scenario": "streaming_header_split8_export_on",
+      "success": true,
+      "frames": 12000,
+      "duration_s": 0.25,
+      "ttfp_s": 0.0,
+      "underrun_s": 0.0,
+      "underrun_events": 0,
+      "continuity_ok": true,
+      "split": "100/23960",
+      "manifest_file": "bench_0100.wav"
+    },
+    {
+      "scenario": "delayed_first_pcm_continuity",
+      "success": true,
+      "frames": 12000,
+      "duration_s": 0.25,
+      "ttfp_s": 0.3006,
+      "underrun_s": 0.0,
+      "underrun_events": 0,
+      "continuity_ok": true,
+      "delay_s": 0.3
+    },
+    {
+      "scenario": "header_only_reject",
+      "success": false,
+      "frames": 0,
+      "duration_s": 0.0,
+      "ttfp_s": 0.0,
+      "underrun_s": 0.0,
+      "underrun_events": 0,
+      "continuity_ok": true,
+      "rejected_with": "no complete PCM frame"
+    },
+    {
+      "scenario": "one_byte_reject",
+      "success": false,
+      "frames": 0,
+      "duration_s": 0.0,
+      "ttfp_s": 0.0,
+      "underrun_s": 0.0,
+      "underrun_events": 0,
+      "continuity_ok": true,
+      "rejected_with": "no complete PCM frame"
+    },
+    {
+      "scenario": "trailing_partial_frame_reject",
+      "success": false,
+      "frames": 0,
+      "duration_s": 0.0,
+      "ttfp_s": 0.0,
+      "underrun_s": 0.0,
+      "underrun_events": 0,
+      "continuity_ok": true,
+      "rejected_with": "incomplete final PCM frame"
+    },
+    {
+      "scenario": "finalized_header_only_reject",
+      "success": false,
+      "frames": 0,
+      "duration_s": 0.0,
+      "ttfp_s": 0.0,
+      "underrun_s": 0.0,
+      "underrun_events": 0,
+      "continuity_ok": true,
+      "rejected_with": "no complete PCM frame"
+    },
+    {
+      "scenario": "finalized_one_byte_reject",
+      "success": false,
+      "frames": 0,
+      "duration_s": 0.0,
+      "ttfp_s": 0.0,
+      "underrun_s": 0.0,
+      "underrun_events": 0,
+      "continuity_ok": true,
+      "rejected_with": "no complete PCM frame"
+    },
+    {
+      "scenario": "unparseable_header_reject",
+      "success": false,
+      "frames": 0,
+      "duration_s": 0.0,
+      "ttfp_s": 0.0,
+      "underrun_s": 0.0,
+      "underrun_events": 0,
+      "continuity_ok": true,
+      "rejected_with": "unparseable WAV header"
+    },
+    {
+      "scenario": "raw_pcm_three_chunks",
+      "success": true,
+      "frames": 12000,
+      "duration_s": 0.25,
+      "ttfp_s": 0.0,
+      "underrun_s": 0.0,
+      "underrun_events": 0,
+      "continuity_ok": true
+    },
+    {
+      "scenario": "export_off_parity",
+      "export_off_clean": {
+        "frames": 12000,
+        "duration_s": 0.25,
+        "underrun_s": 0.0,
+        "continuity_ok": true,
+        "events": 0,
+        "success": true
+      },
+      "export_off_metadata": {
+        "frames": 12000,
+        "duration_s": 0.25,
+        "underrun_s": 0.0,
+        "continuity_ok": true,
+        "events": 0,
+        "success": true
+      },
+      "matches_export_on_rows": true
+    }
+  ]
+}
