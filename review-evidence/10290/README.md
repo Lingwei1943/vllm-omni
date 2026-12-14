@@ -105,3 +105,14 @@ cap to every queued dump including the first:
   1024 B: oversized dump dropped with a request-naming warning);
 - exported/ adds v8 pairs (bench_0001 finalized clean, bench_0002
   trailing metadata, bench_0100 streaming placeholder) + v8_manifest.
+
+### v8 traceability example (head d5df8448)
+
+`v8_trace_manifest.jsonl` + `v8_trace_bench_0100.wav` - the same
+streaming-placeholder scenario as bench_0100, exported with a non-null
+`request_id` ("speech-v8-trace-7f3a2b1c") so the request-id -> manifest
+traceability the null rows could not show is verified end to end. (The
+previously pushed `v8_manifest.jsonl` carried the wrong run's rows -
+bench_0001/0002 instead of bench_0100 - and its rows also showed
+`request_id: null` because the replay requests carried no request id;
+both corrected here.)
