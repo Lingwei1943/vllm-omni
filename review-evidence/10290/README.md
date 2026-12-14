@@ -85,3 +85,23 @@ response; only the QA export buffers bytes.
 - exported/ adds v7 pairs: bench_0001 (finalized clean), bench_0002
   (trailing metadata, manifest frame parity), bench_0100 (streaming
   placeholder) + v7_manifest.jsonl.
+
+## v8 (head a6b729b3): finalized-size enforcement + unconditional pending cap
+
+`replay_records_v8.json` — 16 scenarios regenerated on the head that
+requires a finite declared data size to be delivered exactly (a shortfall
+is rejected regardless of frame alignment) and applies the pending-byte
+cap to every queued dump including the first:
+
+- finalized truncation rejections: header-only, truncated, and the
+  frame-boundary early end (declared 24000, received 23998) - all
+  "ended before delivering the declared data size";
+- partial-frame path preserved on a declared=received=5 fixture
+  ("incomplete final PCM frame");
+- placeholder streams keep EOF accounting (header-only / one-byte still
+  "no complete PCM frame"; full stream 12000 frames);
+- export-on/off parity unchanged (12000 / 0.25 s / 0.0 / ok / 0 events);
+- pending overflow is covered by the unit regression (cap driven to
+  1024 B: oversized dump dropped with a request-naming warning);
+- exported/ adds v8 pairs (bench_0001 finalized clean, bench_0002
+  trailing metadata, bench_0100 streaming placeholder) + v8_manifest.
