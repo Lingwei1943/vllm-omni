@@ -154,3 +154,18 @@ routes captures and pending saves through one shared byte budget:
   shows it, replacing the null rows the v9 manifest had;
 - all rejection paths re-verified with their exact messages; export-on/off
   parity unchanged.
+
+## v11 (head 8bab3edb): failed streams release their reservation
+
+`replay_records_v11.json` - 16 scenarios regenerated on the head whose
+request finally releases any remaining capture reservation (transport
+errors, invalid WAVs and cancellation can no longer leak bytes that
+would cause later exports to be dropped by the cap):
+
+- rejection paths re-verified with their exact messages (seven cases);
+- the reservation-release behavior is covered by
+  `test_failed_stream_releases_its_reservation_for_the_next_export`
+  (a stream reserving 520 bytes then raising leaves the counter at zero,
+  and the next healthy export lands);
+- exported/ adds v11 pairs (bench_0001 finalized clean, bench_0002
+  trailing metadata, bench_0100 streaming placeholder) + v11_manifest.
