@@ -169,3 +169,13 @@ would cause later exports to be dropped by the cap):
   and the next healthy export lands);
 - exported/ adds v11 pairs (bench_0001 finalized clean, bench_0002
   trailing metadata, bench_0100 streaming placeholder) + v11_manifest.
+
+## v12 (head 60b10cf7): cancellation regression added
+
+`replay_records_v12.json` - 16 scenarios regenerated on the head that adds
+the cancellation regression the 20th review asked for
+(`test_cancelling_a_stream_releases_the_budget_for_the_next_export`:
+cancel after the first chunk -> the reservation returns to zero -> the
+next healthy export lands); all other scenarios unchanged from v11.
+exported/ adds v12 pairs (bench_0001 finalized clean, bench_0002 trailing
+metadata, bench_0100 streaming placeholder) + v12_manifest.
