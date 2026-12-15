@@ -116,3 +116,23 @@ previously pushed `v8_manifest.jsonl` carried the wrong run's rows -
 bench_0001/0002 instead of bench_0100 - and its rows also showed
 `request_id: null` because the replay requests carried no request id;
 both corrected here.)
+
+## v9 (head f3113c01): streaming capture bound + RIFF-walk drift guard
+
+`replay_records_v9.json` - 16 scenarios regenerated on the head that
+enforces the capture cap while reading (an oversized capture is dropped
+mid-stream with a request-naming warning; timing, frames and metrics
+keep coming from the streaming accountant; the export is skipped) and
+pins the two RIFF walks together:
+
+- drift guard: `test_streaming_riff_walk_matches_the_buffered_walk`
+  asserts the accountant's data-byte count equals `_wav_data_payload`
+  across four stream shapes (finalized, finalized with metadata,
+  streaming placeholder with metadata, truncated finalized);
+- streaming capture bound: covered by
+  `test_stream_crossing_the_capture_cap_keeps_metrics_and_skips_export`
+  (placeholder WAV across a 1 KiB cap: metrics survive, no WAV lands,
+  warning names the request);
+- all v8 rejection paths re-verified with their exact messages;
+- exported/ adds v9 pairs (bench_0001 finalized clean, bench_0002
+  trailing metadata, bench_0100 streaming placeholder) + v9_manifest.
