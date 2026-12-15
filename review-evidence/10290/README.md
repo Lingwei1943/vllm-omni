@@ -179,3 +179,13 @@ cancel after the first chunk -> the reservation returns to zero -> the
 next healthy export lands); all other scenarios unchanged from v11.
 exported/ adds v12 pairs (bench_0001 finalized clean, bench_0002 trailing
 metadata, bench_0100 streaming placeholder) + v12_manifest.
+
+## v13 (head 71aaf0f4): bounded cancellation wait
+
+`replay_records_v13.json` - 16 scenarios regenerated on the head that
+bounds the cancellation regression's wait (first-chunk event signal,
+timeout, task cancelled and awaited in `finally` - no hang when the
+request fails before reserving bytes). All other scenarios unchanged
+from v12. exported/ adds v13 pairs (bench_0001 finalized clean,
+bench_0002 trailing metadata, bench_0100 streaming placeholder) +
+v13_manifest.
