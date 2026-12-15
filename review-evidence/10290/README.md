@@ -136,3 +136,21 @@ pins the two RIFF walks together:
 - all v8 rejection paths re-verified with their exact messages;
 - exported/ adds v9 pairs (bench_0001 finalized clean, bench_0002
   trailing metadata, bench_0100 streaming placeholder) + v9_manifest.
+
+## v10 (head 2d155cb9): one shared audio budget + non-null request ids
+
+`replay_records_v10.json` - 16 scenarios regenerated on the head that
+routes captures and pending saves through one shared byte budget:
+
+- captures and queued dumps draw from the same counter; overflow releases
+  the captured bytes immediately and the export is skipped with a
+  request-naming warning (streaming-side covered by
+  `test_stream_crossing_the_capture_cap_keeps_metrics_and_skips_export`,
+  shared-budget rejection covered by
+  `test_capture_and_pending_save_share_one_budget` - a pending save
+  holding 768 B of the 1 KiB budget rejects a concurrent capture);
+- the replay requests now carry a non-null `request_id`
+  ("speech-replay-0001"): every manifest row in `v10_manifest.jsonl`
+  shows it, replacing the null rows the v9 manifest had;
+- all rejection paths re-verified with their exact messages; export-on/off
+  parity unchanged.
