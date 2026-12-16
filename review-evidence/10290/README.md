@@ -189,3 +189,14 @@ request fails before reserving bytes). All other scenarios unchanged
 from v12. exported/ adds v13 pairs (bench_0001 finalized clean,
 bench_0002 trailing metadata, bench_0100 streaming placeholder) +
 v13_manifest.
+
+## v14 (head 62a28017): burst-peak pass-through regression added
+
+`replay_records_v14.json` - 16 scenarios regenerated on the head that adds
+`test_save_streamed_pcm_quiet_clip_with_burst_peak_passes_through`
+(a clip with rms < 0.09 but a single-sample 0.99 peak: the peak term
+pulls gain to <= 1, the gain > 1.01 gate declines to apply, and the
+export keeps the input rms exactly). All other scenarios unchanged
+from v13. exported/ adds v14 pairs (bench_0001 finalized clean,
+bench_0002 trailing metadata, bench_0100 streaming placeholder) +
+v14_manifest.
