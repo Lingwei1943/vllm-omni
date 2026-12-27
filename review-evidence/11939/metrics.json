@@ -1,0 +1,216 @@
+{
+  "pr": 11939,
+  "captured_at": "2026-12-27",
+  "head": "b39430bc2",
+  "servers": {
+    "cap_on": {
+      "port": 1290,
+      "device": 3,
+      "env": {
+        "VLLM_OMNI_SPEECH_PATCH_CAP": "1"
+      }
+    },
+    "cap_off": {
+      "port": 1291,
+      "device": 4,
+      "env": {
+        "VLLM_OMNI_SPEECH_PATCH_CAP": "0"
+      }
+    }
+  },
+  "shared_env": [
+    "VLLM_OMNI_SPEECH_INITIAL_BURST=2",
+    "VLLM_OMNI_SPEECH_CFG_VALUE=3.0",
+    "VLLM_OMNI_SPEECH_STOP_VOTE_THRESHOLD=1",
+    "VLLM_OMNI_SPEECH_SOFT_LIMIT=1",
+    "VLLM_OMNI_SPEECH_STEPDIAG=1",
+    "VLLM_OMNI_SPEECH_EDGE_PAD=1",
+    "VLLM_OMNI_SPEECH_VAE_WARM_START=1",
+    "VLLM_OMNI_SPEECH_TEXT_NORMALIZE=1",
+    "VLLM_OMNI_SPEECH_ANCHOR_POOL=/cache/script/voice_pool_v13",
+    "VLLM_OMNI_SPEECH_DEFAULT_REF_TEXT=上海是科技中心。"
+  ],
+  "runtime": "deployment runtime tree /vllm-workspace/vllm-omni @ fde5f4361 (same max_audio_patches = len(token_ids)*6+10 and VLLM_OMNI_SPEECH_PATCH_CAP gate as PR head)",
+  "pairs": [
+    {
+      "name": "healthy_1",
+      "text": "今天天气真好，一起去吃饭。",
+      "seed": 0,
+      "cap_on": {
+        "file": "cap_on/healthy_1.wav",
+        "sha256": "69e5241835d3aad9082cb714a52771039c61993253bb4c566e72d88a8fdbd146",
+        "duration_s": 2.24,
+        "rms": 0.09,
+        "status": 200
+      },
+      "cap_off": {
+        "file": "cap_off/healthy_1.wav",
+        "sha256": "69e5241835d3aad9082cb714a52771039c61993253bb4c566e72d88a8fdbd146",
+        "duration_s": 2.24,
+        "rms": 0.09,
+        "status": 200
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "healthy_2",
+      "text": "今天天气真好，一起去吃饭。",
+      "seed": 1,
+      "cap_on": {
+        "file": "cap_on/healthy_2.wav",
+        "sha256": "3333260fc6e5c0b3a80114e43ba17cbd34623ae7e03a6049480739bb7f3a03e3",
+        "duration_s": 2.72,
+        "rms": 0.1094,
+        "status": 200
+      },
+      "cap_off": {
+        "file": "cap_off/healthy_2.wav",
+        "sha256": "3333260fc6e5c0b3a80114e43ba17cbd34623ae7e03a6049480739bb7f3a03e3",
+        "duration_s": 2.72,
+        "rms": 0.1094,
+        "status": 200
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "healthy_3",
+      "text": "上海是科技中心。",
+      "seed": 0,
+      "cap_on": {
+        "file": "cap_on/healthy_3.wav",
+        "sha256": "dcd79508c5923601d0df58751f50f1e75b1aca7c532f6ada3ade61c9788663c0",
+        "duration_s": 2.08,
+        "rms": 0.1638,
+        "status": 200
+      },
+      "cap_off": {
+        "file": "cap_off/healthy_3.wav",
+        "sha256": "dcd79508c5923601d0df58751f50f1e75b1aca7c532f6ada3ade61c9788663c0",
+        "duration_s": 2.08,
+        "rms": 0.1638,
+        "status": 200
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "runaway_0",
+      "text": "45今天天气真好，一起去吃饭。4",
+      "seed": 0,
+      "cap_on": {
+        "file": "cap_on/runaway_0.wav",
+        "sha256": "94fe8cd153f67b53992f9819cd1391567c96997f690b27f2abc30e3aee35be22",
+        "duration_s": 4.16,
+        "rms": 0.0973,
+        "status": 200
+      },
+      "cap_off": {
+        "file": "cap_off/runaway_0.wav",
+        "sha256": "94fe8cd153f67b53992f9819cd1391567c96997f690b27f2abc30e3aee35be22",
+        "duration_s": 4.16,
+        "rms": 0.0973,
+        "status": 200
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "runaway_1",
+      "text": "45今天天气真好，一起去吃饭。4",
+      "seed": 1,
+      "cap_on": {
+        "file": "cap_on/runaway_1.wav",
+        "sha256": "e1179e99a9bfd91d011b69d39d8c786994d7b7d8eaf161f4210f50e91b51e1f4",
+        "duration_s": 4.16,
+        "rms": 0.1109,
+        "status": 200
+      },
+      "cap_off": {
+        "file": "cap_off/runaway_1.wav",
+        "sha256": "e1179e99a9bfd91d011b69d39d8c786994d7b7d8eaf161f4210f50e91b51e1f4",
+        "duration_s": 4.16,
+        "rms": 0.1109,
+        "status": 200
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "runaway_2",
+      "text": "45今天天气真好，一起去吃饭。4",
+      "seed": 2,
+      "cap_on": {
+        "file": "cap_on/runaway_2.wav",
+        "sha256": "4a1518e39e4601a2cae7a1611e2a1bf206ce7b38435fd229b6135a4efaaabce4",
+        "duration_s": 3.04,
+        "rms": 0.1926,
+        "status": 200
+      },
+      "cap_off": {
+        "file": "cap_off/runaway_2.wav",
+        "sha256": "4a1518e39e4601a2cae7a1611e2a1bf206ce7b38435fd229b6135a4efaaabce4",
+        "duration_s": 3.04,
+        "rms": 0.1926,
+        "status": 200
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "runaway_3",
+      "text": "45今天天气真好，一起去吃饭。4",
+      "seed": 3,
+      "cap_on": {
+        "file": "cap_on/runaway_3.wav",
+        "sha256": "3ff8751cf5e67ea390f7e3614412bdaa433478b8194c93d76c491dca2cb84581",
+        "duration_s": 4.32,
+        "rms": 0.0952,
+        "status": 200
+      },
+      "cap_off": {
+        "file": "cap_off/runaway_3.wav",
+        "sha256": "3ff8751cf5e67ea390f7e3614412bdaa433478b8194c93d76c491dca2cb84581",
+        "duration_s": 4.32,
+        "rms": 0.0952,
+        "status": 200
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "runaway_4",
+      "text": "45今天天气真好，一起去吃饭。4",
+      "seed": 4,
+      "cap_on": {
+        "file": "cap_on/runaway_4.wav",
+        "sha256": "1d5eae114fe70677f427013034fecdba45d775cc29cd687f98e49d9f9b5af05f",
+        "duration_s": 4.32,
+        "rms": 0.09,
+        "status": 200
+      },
+      "cap_off": {
+        "file": "cap_off/runaway_4.wav",
+        "sha256": "1d5eae114fe70677f427013034fecdba45d775cc29cd687f98e49d9f9b5af05f",
+        "duration_s": 4.32,
+        "rms": 0.09,
+        "status": 200
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "runaway_5",
+      "text": "45今天天气真好，一起去吃饭。4",
+      "seed": 5,
+      "cap_on": {
+        "file": "cap_on/runaway_5.wav",
+        "sha256": "7e590dd7c8de0c4e059f85685809136b0f8a2c3f80499d3fcd70fad33676ece6",
+        "duration_s": 3.04,
+        "rms": 0.1571,
+        "status": 200
+      },
+      "cap_off": {
+        "file": "cap_off/runaway_5.wav",
+        "sha256": "7e590dd7c8de0c4e059f85685809136b0f8a2c3f80499d3fcd70fad33676ece6",
+        "duration_s": 3.04,
+        "rms": 0.1571,
+        "status": 200
+      },
+      "byte_identical": true
+    }
+  ]
+}
